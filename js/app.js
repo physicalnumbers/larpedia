@@ -150,6 +150,7 @@ page.addEventListener('click', async (ev) => {
 });
 const TITLE = document.title;
 function route() {
+  open(false);
   const h = decodeURIComponent(location.hash); if (h && !h.startsWith('#/')) return; const id = h.slice(2);
   if (id.startsWith('s/')) { const g = id.slice(2); if (page.open) closePage(); if (SUBJ[g]) { Object.assign(fl, { g, y: '', s: '', r: '', unk: false }); redraw(); $('#base').scrollIntoView(); } return; }
   const e = BY.get(id); if (!e) { if (page.open) closePage(); return; }
