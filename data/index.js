@@ -20,7 +20,7 @@ import p06 from './p06.js?v=b1d6aff5';
 import p07 from './p07.js?v=beddc50c';
 import p08 from './p08.js?v=5e4356f0';
 import p09 from './p09.js?v=847179f9';
-import p10 from './p10.js?v=717d3c07';
+import p10 from './p10.js?v=e15460ee';
 
 export const SUBJ = {"tiktok":"Тикток","slang":"Сленг","looks":"Луксмаксинг","riddle":"Загадки","tech":"Технологии","games":"Игры","hist":"История","bio":"Биология","phys":"Космос и физика","math":"Математика","psy":"Психология","philo":"Философия","lit":"Книги","myth":"Мифы","art":"Искусство","film":"Кино","music":"Музыка","geo":"География","money":"Деньги","sport":"Спорт","food":"Еда"};
 export const CARDS = [m26, m25, old, looks, slang, riddle, hist, bio, sci, mind, cult, life, p01, p02, p03, p04, p05, p06, p07, p08, p09, p10].flat();
