@@ -197,7 +197,13 @@ a{color:inherit}
 .c-rel .card b{font-size:.96rem}
 .c-src p{font-size:1.04rem}
 .c-src a{overflow-wrap:anywhere;text-underline-offset:3px}
-@media (max-width:560px){.x{width:46px;height:46px;font-size:2rem;border-width:2.5px}}
+/* узкий экран: у крестика своя полоса, текст под него не заезжает */
+@media (max-width:1320px){
+  .page{scroll-padding-top:62px}
+  .page::before{content:'Ларпедия';position:sticky;top:-3px;z-index:2;display:flex;align-items:center;height:65px;padding:3px clamp(18px,4vw,48px) .1em;background:var(--w);border-bottom:3px solid var(--k);font:400 1.9rem/1 var(--d)}
+  .x{top:8px;right:clamp(18px,4vw,48px);width:44px;height:44px;font-size:1.9rem;border-width:2.5px}
+}
+@media (min-width:821px) and (max-width:1320px){.big{top:86px}}
 @media (max-width:820px){
   .leaf{grid-template-columns:1fr;gap:22px}
   .big{position:relative;top:0;max-width:250px;padding:12px}
