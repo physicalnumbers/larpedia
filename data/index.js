@@ -11,7 +11,8 @@ import sci from './sci.js';
 import mind from './mind.js';
 import cult from './cult.js';
 import life from './life.js';
+import more from './more.js';
 
 export const SUBJ = {"tiktok":"Тикток","slang":"Сленг","looks":"Луксмаксинг","riddle":"Загадки","tech":"Технологии","games":"Игры","hist":"История","bio":"Биология","phys":"Космос и физика","math":"Математика","psy":"Психология","philo":"Философия","lit":"Книги","myth":"Мифы","art":"Искусство","film":"Кино","music":"Музыка","geo":"География","money":"Деньги","sport":"Спорт","food":"Еда"};
-export const CARDS = [m26, m25, old, looks, slang, riddle, hist, bio, sci, mind, cult, life].flat();
+export const CARDS = [m26, m25, old, looks, slang, riddle, hist, bio, sci, mind, cult, life, more].flat();
 export const BY = new Map(CARDS.map((c) => [c.i, c]));
