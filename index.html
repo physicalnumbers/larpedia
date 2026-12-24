@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ларпедия. База знаний о мемах, трендах, истории и науке</title>
+<meta name="description" content="Мемы, тренды, сленг, загадки интернета, история, биология, физика, искусство. Коротко, с фактами и источниками. Поиск понимает опечатки.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Ларпедия">
+<meta property="og:description" content="База знаний с поиском. Подтверждённые факты отдельно, догадки и теории отдельно.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://physicalnumbers.github.io/larpedia/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image" content="https://physicalnumbers.github.io/larpedia/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Monomakh&family=Piazzolla:ital,opsz,wght@0,8..30,400..800;1,8..30,400..700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/snake.webp">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<div class="boot" id="boot" role="status" aria-label="Загрузка"><i class="snk"></i></div>
+<a class="skip" href="#base">К базе</a>
+
+<header class="bar" id="bar" inert>
+  <a class="bar-logo" href="#/">Ларпедия</a>
+  <div class="bar-slot" id="barSlot"></div>
+  <a class="bar-all" href="#base">Вся база</a>
+</header>
+
+<main id="main">
+  <section class="abyss" id="abyss" aria-label="Поиск">
+    <canvas id="well" aria-hidden="true"></canvas>
+    <div class="abyss-in">
+      <h1 class="logo">Ларпедия</h1>
+      <div class="search-home" id="searchHome">
+        <div class="search" id="search" role="search">
+          <label class="vh" for="q">Что ищем</label>
+          <input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+            role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list" placeholder="цикада 3301">
+          <button class="search-x" id="qx" type="button" aria-label="Очистить" hidden>×</button>
+          <kbd class="search-k" id="qk" aria-hidden="true">/</kbd>
+          <div class="sug" id="sug" role="listbox" aria-label="Подсказки" hidden></div>
+        </div>
+      </div>
+      <p class="try" id="try"></p>
+    </div>
+  </section>
+
+  <section class="sec deal" id="now" aria-labelledby="nowH">
+    <h2 id="nowH">Сейчас обсуждают</h2>
+    <ol class="fan" id="fan"></ol>
+    <div class="told" id="told" aria-live="polite"></div>
+  </section>
+
+  <section class="sec topics" aria-labelledby="topH">
+    <h2 class="vh" id="topH">Темы</h2>
+    <div class="topic-list" id="topics"></div>
+  </section>
+
+  <section class="sec base" id="base" aria-labelledby="baseH">
+    <div class="base-head">
+      <h2 id="baseH">Вся база</h2>
+      <p class="base-count" id="baseCount" aria-live="polite"></p>
+    </div>
+    <div class="filters" id="filters"></div>
+    <ul class="grid" id="grid"></ul>
+    <div id="more" aria-hidden="true"><i class="snk s"></i></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Сведения взяты из открытых источников, ссылки стоят в конце каждой статьи. Гравюры нарисованы для этого сайта.</p>
+  <p id="footStat"></p>
+</footer>
+
+<dialog class="page" id="page" aria-labelledby="cardT"><div class="page-in" id="pageIn"></div></dialog>
+<i class="snk s cur" id="cur" aria-hidden="true"></i>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><style>.boot{display:none}</style><p style="padding:2rem">Для базы нужен JavaScript.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
