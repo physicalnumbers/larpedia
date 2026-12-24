@@ -115,7 +115,7 @@ new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) more();
 /* ---------- карточка ---------- */
 const page = $('#page'), inn = $('#pageIn');
 const src = (u) => { const i = /^https?:/.test(u) ? -1 : u.indexOf(':'), k = i < 0 ? 'x' : u.slice(0, i), v = u.slice(i + 1); return k === 'c' ? [`https://cyber.sports.ru/memes/blogs/${v}.html`, 'Кибер на Sports.ru'] : k === 't' ? [`https://t-j.ru/${v}/`, 'Т—Ж'] : k === 'w' ? [`https://en.wikipedia.org/wiki/${v}`, 'Wikipedia: ' + decodeURIComponent(v).replace(/_/g, ' ')] : k === 'r' ? [`https://ru.wikipedia.org/wiki/${v}`, 'Википедия: ' + v.replace(/_/g, ' ')] : [v, new URL(v).hostname.replace('www.', '')]; };
-const HOW = { tiktok: 'Откуда взялось', slang: 'Откуда слово', hist: 'Как было', riddle: 'Что случилось', film: 'О чём речь', music: 'О чём речь', games: 'О чём речь', lit: 'О чём речь', myth: 'О чём миф' };
+const HOW = { tiktok: 'История и смысл', slang: 'Как это понимать', hist: 'Как было', riddle: 'Что случилось', film: 'О чём речь', music: 'О чём речь', games: 'О чём речь', lit: 'О чём речь', myth: 'О чём миф' };
 const SAY = { tiktok: 'Как употребляют', slang: 'Как употребляют' };
 const blk = (c, h, b) => `<section class="c-b ${c}"><h3>${h}</h3>${b}</section>`, ul = (l) => `<ul>${l.map((x) => `<li>${x}</li>`).join('')}</ul>`;
 function card(e) {
