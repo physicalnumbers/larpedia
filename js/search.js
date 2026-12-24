@@ -35,12 +35,22 @@ const dist = (a, b, max) => {
   return R1[m];
 };
 
-const STOP = new Set(['и', 'в', 'на', 'с', 'о', 'а', 'не', 'что', 'это', 'как', 'кто', 'такое', 'такой', 'такая', 'значит', 'за', 'по', 'the', 'a', 'of', 'из', 'про', 'мем', 'тренд', 'почему']);
+const STOP = new Set(['и', 'в', 'на', 'с', 'о', 'а', 'не', 'что', 'это', 'как', 'кто', 'такое', 'такой', 'такая', 'значит', 'за', 'по', 'the', 'a', 'of', 'из', 'про', 'мем', 'тренд', 'почему',
+  'сколько', 'когда', 'где', 'зачем', 'какой', 'какая', 'какие', 'какое', 'кого', 'чей', 'откуда', 'ли', 'бы', 'для', 'от', 'до', 'к', 'у', 'об', 'был', 'была', 'было', 'были', 'есть', 'же', 'is', 'what', 'who', 'why']);
+
+// Грубая основа русского слова: «Цоя» и «Цой», «мема» и «мем».
+const stem = (w) => {
+  if (w.length < 3 || !/[а-я]$/.test(w)) return w;
+  const c = w.replace(/(?:ами|ями|ого|его|ому|ему|ыми|ими|ов|ев|ей|ой|ый|ий|ая|яя|ое|ее|ые|ие|ом|ем|ам|ям|ах|ях|ою|ую|юю|[аяоеуюыийь])$/, '');
+  if (c.length > 1) return c;
+  const one = w.replace(/[аяоеуюыийь]$/, '');
+  return one.length > 1 ? one : w;
+};
 
 let DB = [], VOC = [], VID = new Map();
-const vid = (t) => { let i = VID.get(t); if (i === undefined) { i = VOC.length; VID.set(t, i); VOC.push({ t, k: sound(t) }); } return i; };
+const vid = (t) => { let i = VID.get(t); if (i === undefined) { i = VOC.length; VID.set(t, i); VOC.push({ t, k: sound(t), b: stem(t) }); } return i; };
 export function build(list) {
-  VOC = []; VID = new Map();
+  VOC = []; VID = new Map(); MEMO = new Map();
   DB = list.map((e) => {
     const keys = [e.t, ...(e.a || [])].map((raw, n) => {
       const s = norm(raw);
@@ -51,12 +61,13 @@ export function build(list) {
   });
 }
 
-function word(q, qk, w, last) {
+function word(q, qk, qb, w, last) {
   if (w.t === q) return 1;
   if (w.t.startsWith(q)) return last ? .86 + .1 * q.length / w.t.length : .7;
   if (w.k === qk && qk.length > 1) return .93;
   if (qk.length > 1 && w.k.startsWith(qk)) return last ? .78 + .1 * qk.length / w.k.length : .62;
   // падежи: «цикаду» и «цикада»
+  if (qb.length > 1 && q !== qb && qb === w.b) return .8;
   if (q.length > 4 && w.t.length > 3) {
     const st = q.slice(0, -1);
     if (w.t.startsWith(st) && w.t.length - st.length < 3) return .8;
@@ -71,13 +82,26 @@ function word(q, qk, w, last) {
   return 0;
 }
 
+// Сходство одного слова запроса со всем словарём. Запоминаем: при наборе прошлые слова не меняются.
+let MEMO = new Map();
+const row = (x, last) => {
+  const key = x.t + (last ? '|' : ''); let a = MEMO.get(key);
+  if (!a) {
+    a = new Float32Array(VOC.length);
+    for (let j = 0; j < a.length; j++) a[j] = word(x.t, x.k, x.b, VOC[j], last);
+    if (MEMO.size > 80) MEMO.clear();
+    MEMO.set(key, a);
+  }
+  return a;
+};
+
 function run(q) {
   const s = norm(q); if (!s) return [];
   const all = s.split(' '), core = all.filter((t) => !STOP.has(t)), toks = core.length ? core : all;
-  const qs = toks.map((t) => ({ t, k: sound(t) })), full = toks.join(' '), fullK = qs.map((x) => x.k).join(' ');
+  const qs = toks.map((t) => ({ t, k: sound(t), b: stem(t) })), full = toks.join(' '), fullK = qs.map((x) => x.k).join(' ');
   const glued = fullK.replace(/ /g, '');
   // Каждое слово запроса сравниваем со словарём один раз.
-  const M = qs.map((x, i) => { const last = i === qs.length - 1, a = new Float32Array(VOC.length); for (let j = 0; j < a.length; j++) a[j] = word(x.t, x.k, VOC[j], last); return a; });
+  const M = qs.map((x, i) => row(x, i === qs.length - 1));
   const out = [];
   for (const r of DB) {
     let best = 0, via = null;
@@ -113,6 +137,28 @@ function run(q) {
   return out.sort((a, b) => b.s - a.s);
 }
 
+// Запасной проход: вопрос целиком не нашёлся, ищем по самым редким словам из него.
+function loose(q) {
+  const toks = [...new Set(norm(q).split(' ').filter((t) => (t.length > 2 || /\d/.test(t)) && !STOP.has(t)))];
+  if (!toks.length) return [];
+  const qs = toks.map((t) => {
+    const b = stem(t), a = row({ t, k: sound(t), b }, false), rows = new Map();
+    for (const r of DB) {
+      let name = null, v = 0;
+      for (const key of r.keys) for (const j of key.w) if (a[j] >= .68) { const u = a[j] + (key.w.length === 1 ? .35 : .1 / key.w.length); if (u > v) { v = u; name = key; } }
+      if (name) rows.set(r, [v, name]); else if (b.length > 3 && r.body.includes(' ' + b)) rows.set(r, [.55, null]);
+    }
+    return { t, b, rows, w: rows.size ? Math.log(1 + DB.length / rows.size) : 0 };
+  });
+  const sum = qs.reduce((n, x) => n + (x.w || 3), 0), out = new Map();
+  for (const x of qs) for (const [r, [v, key]] of x.rows) {
+    const o = out.get(r) || { e: r.e, s: 0, via: null, snip: null, h: 0 };
+    o.s += 44 * v * x.w / sum; if (v * x.w > o.h) { o.h = v * x.w; o.via = key; o.snip = key ? null : r.text.find((y) => (' ' + norm(y)).includes(' ' + x.b)); }
+    out.set(r, o);
+  }
+  return [...out.values()].filter((o) => o.s > 9).map((o) => ({ ...o, s: 14 + o.s })).sort((a, b) => b.s - a.s);
+}
+
 // Итог: список и подсказка, если человек забыл переключить раскладку.
 export function find(q, max = 7) {
   let res = run(q), fix = null;
@@ -120,8 +166,13 @@ export function find(q, max = 7) {
     const alt = swapLayout(q), r2 = run(alt);
     if (r2.length && r2[0].s > 62 && (!res.length || r2[0].s > res[0].s + 12)) { res = r2; fix = alt; }
   }
+  if (!res.length || res[0].s < 45) {
+    const all = new Map(res.map((x) => [x.e, x]));
+    for (const x of loose(q)) if (!all.has(x.e) || all.get(x.e).s < x.s) all.set(x.e, x);
+    res = [...all.values()].sort((a, b) => b.s - a.s);
+  }
   const top = res[0]?.s || 0;
-  return { list: res.filter((r) => r.s > Math.max(17, top * .32)).slice(0, max), total: res.length, fix, sure: top > 45 };
+  return { list: res.filter((r) => r.s > Math.max(17, top * (top < 60 ? .6 : .32))).slice(0, max), total: res.length, fix, sure: top > 45 };
 }
 
 // Подсветка совпавшего куска в исходном тексте.
