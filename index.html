@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ларпедия. База знаний о мемах, трендах, истории и науке</title>
 <meta name="description" content="Мемы, тренды, сленг, загадки интернета, история, биология, физика, искусство. Коротко, с фактами и источниками. Поиск понимает опечатки.">
@@ -24,6 +25,7 @@
 <!--pre-->
 <link rel="modulepreload" href="js/app.js">
 <link rel="modulepreload" href="js/search.js">
+<link rel="modulepreload" href="js/edits.js">
 <link rel="modulepreload" href="data/index.js">
 <link rel="modulepreload" href="data/m26.js?v=b948eb85">
 <link rel="modulepreload" href="data/m25.js?v=918bf05b">
@@ -105,12 +107,14 @@
 <footer class="foot">
   <p>Сведения взяты из открытых источников, ссылки стоят в конце каждой статьи. Гравюры нарисованы для этого сайта.</p>
   <p id="footStat"></p>
+  <p><a href="#/edit">Вход для автора</a></p>
 </footer>
 
 <dialog class="page" id="page" aria-labelledby="cardT"><div class="page-in" id="pageIn"></div></dialog>
 <i class="snk s cur" id="cur" aria-hidden="true"></i>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <noscript><style>.boot{display:none}</style><p style="padding:2rem">Для базы нужен JavaScript.</p></noscript>
+<script type="module" src="js/edits.js"></script>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>
